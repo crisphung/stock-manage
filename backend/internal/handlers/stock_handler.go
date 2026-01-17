@@ -10,11 +10,11 @@ import (
 
 // StockHandler handles HTTP requests for stock operations
 type StockHandler struct {
-	service *services.StockService
+	service services.StockServiceInterface
 }
 
 // NewStockHandler creates a new stock handler
-func NewStockHandler(service *services.StockService) *StockHandler {
+func NewStockHandler(service services.StockServiceInterface) *StockHandler {
 	return &StockHandler{
 		service: service,
 	}

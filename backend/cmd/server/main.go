@@ -25,6 +25,11 @@ func main() {
 	useMongoStr := os.Getenv("USE_MONGODB")
 	useMongo := useMongoStr == "true"
 
+	useMarketStackStr := os.Getenv("USE_MARKETSTACK_API")
+	useMarketStack := useMarketStackStr == "true"
+
+	marketStackAPIKey := os.Getenv("MARKETSTACK_API_KEY")
+
 	var stockRepo repository.StockRepository
 
 	// Initialize repository based on configuration
@@ -64,8 +69,19 @@ func main() {
 		log.Println("Using mock repository")
 	}
 
-	// Initialize services
-	stockService := services.NewStockService(stockRepo)
+	// Initialize service
+	var stockService services.StockServiceInterface
+
+	if useMarketStack && marketStackAPIKey != "" {
+		log.Println("Using MarketStack API with MongoDB fallback")
+		stockService = services.NewMarketStackStockService(stockRepo, marketStackAPIKey, true)
+	} else {
+		if useMarketStack && marketStackAPIKey == "" {
+			log.Println("Warning: USE_MARKETSTACK_API is true but MARKETSTACK_API_KEY is not set")
+		}
+		log.Println("Using repository data only")
+		stockService = services.NewStockService(stockRepo)
+	}
 
 	// Initialize handlers
 	stockHandler := handlers.NewStockHandler(stockService)
@@ -97,9 +113,17 @@ func main() {
 
 		// Health check
 		api.GET("/health", func(c *gin.Context) {
+			dataSource := "mongodb"
+			if !useMongo {
+				dataSource = "mock"
+			}
+			if useMarketStack && marketStackAPIKey != "" {
+				dataSource = "marketstack-api+mongodb"
+			}
+
 			c.JSON(http.StatusOK, gin.H{
 				"status":     "ok",
-				"repository": map[bool]string{true: "mongodb", false: "mock"}[useMongo],
+				"dataSource": dataSource,
 			})
 		})
 	}

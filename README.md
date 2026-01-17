@@ -9,7 +9,8 @@ Website tra cứu thông tin chứng khoán Việt Nam với backend Go và fron
 - ✅ Hiển thị thông tin chi tiết cổ phiếu
 - ✅ Biểu đồ giá lịch sử với nhiều khung thời gian
 - ✅ Giao diện responsive, thân thiện với mobile
-- ✅ Real-time data display
+- ✅ Tích hợp MarketStack API cho dữ liệu real-time (US stocks)
+- ✅ Automatic fallback khi API fail
 
 ## 🏗️ Kiến trúc
 
@@ -140,16 +141,19 @@ npm run dev
 ## 📚 API Endpoints
 
 ### Stocks
-- `GET /api/stocks/search?q={query}` - Tìm kiếm cổ phiếu
-- `GET /api/stocks/{symbol}` - Chi tiết cổ phiếu
-- `GET /api/stocks/{symbol}/history?from={date}&to={date}` - Lịch sử giá
+- `GET /api/stocks/search?q={query}` - Tìm kiếm cổ phiếu (SSI API hoặc MongoDB)
+- `GET /api/stocks/{symbol}` - Chi tiết cổ phiếu (SSI API hoặc MongoDB)
+- `GET /api/stocks/{symbol}/history?from={date}&to={date}` - Lịch sử giá (SSI API hoặc MongoDB)
+
+### Companies
+- `GET /api/companies/{symbol}` - Thông tin công ty
 
 ### Sectors
 - `GET /api/sectors` - Danh sách ngành
 - `GET /api/sectors/{sector}/stocks` - Cổ phiếu theo ngành
 
 ### Health
-- `GET /api/health` - Kiểm tra trạng thái server
+- `GET /api/health` - Kiểm tra trạng thái server và data source
 
 ## 📖 Sử dụng
 
@@ -222,12 +226,97 @@ docker exec stock-mongodb mongosh stock_db --eval "print('Sectors: ' + db.sector
 ```env
 PORT=8080
 GIN_MODE=debug
+
+# MongoDB Configuration
+USE_MONGODB=true
+MONGO_URI=mongodb://localhost:27017
+MONGO_DATABASE=stock_db
+
+# SSI iBoard API (Real-time data)
+USE_SSI_API=false
+# Set to true to enable real-time data from SSI iBoard
 ```
 
 ### Frontend (.env)
 ```env
 VITE_API_URL=http://localhost:8080/api
 ```
+
+## 🌐 MarketStack API Integration
+
+Ứng dụng hỗ trợ lấy dữ liệu real-time từ MarketStack API (US stocks).
+
+### Setup API Key
+
+1. Đăng ký tài khoản miễn phí tại [MarketStack](https://marketstack.com/signup/free)
+2. Copy API key từ dashboard
+3. Thêm vào `.env` file:
+
+```bash
+MARKETSTACK_API_KEY=your_api_key_here
+```
+
+### Enable MarketStack API
+
+**Docker Compose:**
+```bash
+# Edit .env file in project root
+MARKETSTACK_API_KEY=your_api_key_here
+
+# Edit docker-compose.yml
+environment:
+  - USE_MARKETSTACK_API=true
+  - MARKETSTACK_API_KEY=${MARKETSTACK_API_KEY}
+
+# Restart
+docker-compose up -d backend
+```
+
+**Local Development:**
+```bash
+# Edit backend/.env
+USE_MARKETSTACK_API=true
+MARKETSTACK_API_KEY=your_api_key_here
+
+# Run server
+cd backend
+go run cmd/server/main.go
+```
+
+### Data Flow
+
+1. **MarketStack API Enabled** (`USE_MARKETSTACK_API=true`):
+   - Primary: Fetch real-time data from MarketStack (US stocks only)
+   - Fallback: If MarketStack fails, use MongoDB data
+   - Best for production with real-time US stock data
+
+2. **MongoDB Only** (`USE_MARKETSTACK_API=false`):
+   - Use cached/seeded MongoDB data only
+   - No external API calls
+   - Best for development/testing
+
+### Check Data Source
+
+```bash
+curl http://localhost:8080/api/health
+
+# Response:
+# {"status":"ok","dataSource":"marketstack-api+mongodb"}  # MarketStack enabled
+# {"status":"ok","dataSource":"mongodb"}                  # MongoDB only
+# {"status":"ok","dataSource":"mock"}                     # Mock data
+```
+
+### Supported Stocks
+
+MarketStack **free tier** supports:
+- ✅ US stocks (NYSE, NASDAQ, AMEX)
+- ✅ 100 API requests/month
+- ✅ Real-time and historical data
+- ❌ Vietnamese stocks (VN-INDEX) not supported
+
+For Vietnamese stocks, use MongoDB with seeded data.
+
+📖 **Note:** Free tier có giới hạn 100 requests/tháng. Sử dụng MongoDB fallback để tiết kiệm API calls.
 
 ## 📦 Build Production
 
@@ -255,12 +344,13 @@ go test ./...
 
 ### Frontend
 ```bash
-cd frontend
-npm run test
-```
+cd fronMarketStack API** - Real-time US stock data (set `USE_MARKETSTACK_API=true` + API key)
+  2. **MongoDB** - Cached/seeded data (set `USE_MONGODB=true`)
+  3. **Mock data** - For development (set cả 2 = false)
 
-## 🐛 Debug
-
+### Tính năng sắp có
+- [x] Tích hợp MarketStack API
+- [ ] Support Vietnamese stocks API (VNDirect/Cafef)
 ### Backend không kết nối được
 - Kiểm tra port 8080 có bị chiếm không
 - Xem logs: `docker-compose logs backend`
@@ -279,21 +369,21 @@ npm run test
 ## 📝 Ghi chú
 
 ### Dữ liệu hiện tại
-- Backend hiện sử dụng **mock data** cho development
-- Để sử dụng dữ liệu thật, cần tích hợp API từ:
-  - SSI iBoard
-  - VNDirect
-  - Alpha Vantage
-  - Yahoo Finance
+- Backend hỗ trợ **3 chế độ data source**:
+  1. **SSI iBoard API** - Real-time data từ SSI (set `USE_SSI_API=true`)
+  2. **MongoDB** - Cached/seeded data (set `USE_MONGODB=true`)
+  3. **Mock data** - For development (set cả 2 = false)
 
 ### Tính năng sắp có
-- [ ] Tích hợp real-time data API
+- [x] Tích hợp SSI iBoard API
+- [ ] Caching layer với Redis
 - [ ] Thêm chỉ số kỹ thuật (MA, RSI, MACD)
 - [ ] Watchlist cá nhân
 - [ ] So sánh nhiều mã cổ phiếu
 - [ ] Export dữ liệu (CSV, PDF)
 - [ ] Dark mode
 - [ ] User authentication
+- [ ] WebSocket cho real-time updates
 
 ## 🤝 Đóng góp
 
@@ -309,4 +399,7 @@ Dự án được tạo dựa trên requirements document.
 
 ---
 
-**Lưu ý**: Đây là phiên bản MVP với mock data. Cần tích hợp API thực tế để sử dụng trong production.
+**Documentation:**
+- [MarketStack API Integration](docs/MARKETSTACKe_design.md)
+- [SSI API Integration](docs/SSI_API_INTEGRATION.md)
+- [Troubleshooting Guide](docs/TROUBLESHOOTING.md)

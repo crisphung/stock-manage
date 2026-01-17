@@ -127,7 +127,11 @@ function StockDetail({ stock }) {
           {loading && <div className="chart-loading">Đang tải biểu đồ...</div>}
           {error && <div className="chart-error">{error}</div>}
           {chartData && !loading && (
-            <StockChart data={chartData} symbol={stock.symbol} />
+            <StockChart 
+              data={chartData} 
+              symbol={stock.symbol}
+              onRefresh={loadChartData}
+            />
           )}
         </div>
       )}

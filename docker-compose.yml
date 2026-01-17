@@ -33,6 +33,9 @@ services:
       - USE_MONGODB=true
       - MONGO_URI=mongodb://mongodb:27017
       - MONGO_DATABASE=stock_db
+      - USE_MARKETSTACK_API=true
+      - MARKETSTACK_API_KEY=${MARKETSTACK_API_KEY}
+      # Get your API key from https://marketstack.com
     depends_on:
       mongodb:
         condition: service_healthy

@@ -63,15 +63,20 @@ function CompanyInfo({ symbol }) {
           {company.companyNameEn && (
             <p className="company-name-en">{company.companyNameEn}</p>
           )}
-          <p className="company-short-name">{company.shortName}</p>
+          {company.shortName && <p className="company-short-name">{company.shortName}</p>}
+          {company.symbol && !company.shortName && (
+            <p className="company-short-name">{company.symbol}</p>
+          )}
         </div>
       </div>
 
       {/* Description */}
-      {company.description?.vi && (
+      {(company.description?.vi || company.description) && (
         <div className="company-section">
           <h3 className="section-title">Giới thiệu</h3>
-          <p className="company-description">{company.description.vi}</p>
+          <p className="company-description">
+            {company.description?.vi || company.description}
+          </p>
         </div>
       )}
 
@@ -79,92 +84,200 @@ function CompanyInfo({ symbol }) {
       <div className="company-section">
         <h3 className="section-title">Thông tin cơ bản</h3>
         <div className="info-grid">
-          <div className="info-item">
-            <span className="info-label">Mã số thuế</span>
-            <span className="info-value">{company.taxCode}</span>
-          </div>
-          <div className="info-item">
-            <span className="info-label">Ngày thành lập</span>
-            <span className="info-value">
-              {new Date(company.establishedDate).toLocaleDateString('vi-VN')}
-            </span>
-          </div>
-          <div className="info-item">
-            <span className="info-label">Ngành chính</span>
-            <span className="info-value">{company.industry?.primary}</span>
-          </div>
-          <div className="info-item">
-            <span className="info-label">Mã ICB</span>
-            <span className="info-value">{company.industry?.icbCode} - {company.industry?.icbName}</span>
-          </div>
+          {company.symbol && (
+            <div className="info-item">
+              <span className="info-label">Mã chứng khoán</span>
+              <span className="info-value">{company.symbol}</span>
+            </div>
+          )}
+          {company.exchange && (
+            <div className="info-item">
+              <span className="info-label">Sàn giao dịch</span>
+              <span className="info-value">{company.exchange}</span>
+            </div>
+          )}
+          {company.country && (
+            <div className="info-item">
+              <span className="info-label">Quốc gia</span>
+              <span className="info-value">{company.country}</span>
+            </div>
+          )}
+          {company.currency && (
+            <div className="info-item">
+              <span className="info-label">Tiền tệ</span>
+              <span className="info-value">{company.currency}</span>
+            </div>
+          )}
+          {company.taxCode && (
+            <div className="info-item">
+              <span className="info-label">Mã số thuế</span>
+              <span className="info-value">{company.taxCode}</span>
+            </div>
+          )}
+          {(company.establishedDate || company.founded) && (
+            <div className="info-item">
+              <span className="info-label">Ngày thành lập</span>
+              <span className="info-value">
+                {company.establishedDate
+                  ? new Date(company.establishedDate).toLocaleDateString('vi-VN')
+                  : company.founded}
+              </span>
+            </div>
+          )}
+          {(company.industry?.primary || company.industry) && (
+            <div className="info-item">
+              <span className="info-label">Ngành</span>
+              <span className="info-value">
+                {company.industry?.primary || company.industry}
+              </span>
+            </div>
+          )}
+          {company.sector && (
+            <div className="info-item">
+              <span className="info-label">Lĩnh vực</span>
+              <span className="info-value">{company.sector}</span>
+            </div>
+          )}
+          {company.industry?.icbCode && (
+            <div className="info-item">
+              <span className="info-label">Mã ICB</span>
+              <span className="info-value">
+                {company.industry.icbCode} - {company.industry.icbName}
+              </span>
+            </div>
+          )}
+          {company.ceo && (
+            <div className="info-item">
+              <span className="info-label">CEO</span>
+              <span className="info-value">{company.ceo}</span>
+            </div>
+          )}
+          {company.employees > 0 && (
+            <div className="info-item">
+              <span className="info-label">Số nhân viên</span>
+              <span className="info-value">{formatNumber(company.employees)}</span>
+            </div>
+          )}
+          {company.marketCap > 0 && (
+            <div className="info-item">
+              <span className="info-label">Vốn hóa thị trường</span>
+              <span className="info-value">{formatCurrency(company.marketCap)}</span>
+            </div>
+          )}
         </div>
       </div>
 
       {/* Contact Information */}
-      <div className="company-section">
-        <h3 className="section-title">Thông tin liên hệ</h3>
-        <div className="contact-info">
-          <div className="contact-item">
-            <span className="contact-icon">📍</span>
-            <div className="contact-details">
-              <strong>Địa chỉ:</strong>
-              <p>
-                {company.address?.street}, {company.address?.ward}, {company.address?.district}, {company.address?.city}
-              </p>
-            </div>
-          </div>
-          <div className="contact-item">
-            <span className="contact-icon">📞</span>
-            <div className="contact-details">
-              <strong>Điện thoại:</strong> {company.contact?.phone}
-            </div>
-          </div>
-          <div className="contact-item">
-            <span className="contact-icon">📠</span>
-            <div className="contact-details">
-              <strong>Fax:</strong> {company.contact?.fax}
-            </div>
-          </div>
-          <div className="contact-item">
-            <span className="contact-icon">📧</span>
-            <div className="contact-details">
-              <strong>Email:</strong> {company.contact?.email}
-            </div>
-          </div>
-          <div className="contact-item">
-            <span className="contact-icon">🌐</span>
-            <div className="contact-details">
-              <strong>Website:</strong>{' '}
-              <a href={company.contact?.website} target="_blank" rel="noopener noreferrer">
-                {company.contact?.website}
-              </a>
-            </div>
+      {(company.contact || company.address || company.exchangeInfo) && (
+        <div className="company-section">
+          <h3 className="section-title">Thông tin liên hệ</h3>
+          <div className="contact-info">
+            {(company.address?.street || company.contact?.address) && (
+              <div className="contact-item">
+                <span className="contact-icon">📍</span>
+                <div className="contact-details">
+                  <strong>Địa chỉ:</strong>
+                  <p>
+                    {company.address?.street
+                      ? `${company.address.street}, ${company.address.ward}, ${company.address.district}, ${company.address.city}`
+                      : company.contact?.address}
+                  </p>
+                </div>
+              </div>
+            )}
+            {company.contact?.phone && (
+              <div className="contact-item">
+                <span className="contact-icon">📞</span>
+                <div className="contact-details">
+                  <strong>Điện thoại:</strong> {company.contact.phone}
+                </div>
+              </div>
+            )}
+            {company.contact?.fax && (
+              <div className="contact-item">
+                <span className="contact-icon">📠</span>
+                <div className="contact-details">
+                  <strong>Fax:</strong> {company.contact.fax}
+                </div>
+              </div>
+            )}
+            {company.contact?.email && (
+              <div className="contact-item">
+                <span className="contact-icon">📧</span>
+                <div className="contact-details">
+                  <strong>Email:</strong> {company.contact.email}
+                </div>
+              </div>
+            )}
+            {(company.contact?.website || company.website) && (
+              <div className="contact-item">
+                <span className="contact-icon">🌐</span>
+                <div className="contact-details">
+                  <strong>Website:</strong>{' '}
+                  <a
+                    href={company.contact?.website || company.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {company.contact?.website || company.website}
+                  </a>
+                </div>
+              </div>
+            )}
+            {company.exchangeInfo && (
+              <div className="contact-item">
+                <span className="contact-icon">🏛️</span>
+                <div className="contact-details">
+                  <strong>Sàn giao dịch:</strong>
+                  <p>
+                    {company.exchangeInfo.name} ({company.exchangeInfo.acronym})
+                    <br />
+                    {company.exchangeInfo.city && `${company.exchangeInfo.city}, `}
+                    {company.exchangeInfo.country}
+                    {company.exchangeInfo.website && (
+                      <>
+                        <br />
+                        <a
+                          href={`http://${company.exchangeInfo.website}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {company.exchangeInfo.website}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
-      </div>
+      )}
 
       {/* Capital Information */}
-      <div className="company-section">
-        <h3 className="section-title">Thông tin vốn</h3>
-        <div className="capital-grid">
-          <div className="capital-item">
-            <div className="capital-label">Vốn điều lệ</div>
-            <div className="capital-value">{formatCurrency(company.capital?.charteredCapital)}</div>
-          </div>
-          <div className="capital-item">
-            <div className="capital-label">Tổng số cổ phiếu</div>
-            <div className="capital-value">{formatNumber(company.capital?.totalShares)}</div>
-          </div>
-          <div className="capital-item">
-            <div className="capital-label">CP lưu hành</div>
-            <div className="capital-value">{formatNumber(company.capital?.outstandingShares)}</div>
-          </div>
-          <div className="capital-item">
-            <div className="capital-label">Mệnh giá</div>
-            <div className="capital-value">{formatNumber(company.capital?.parValue)} VND</div>
+      {company.capital && (
+        <div className="company-section">
+          <h3 className="section-title">Thông tin vốn</h3>
+          <div className="capital-grid">
+            <div className="capital-item">
+              <div className="capital-label">Vốn điều lệ</div>
+              <div className="capital-value">{formatCurrency(company.capital?.charteredCapital)}</div>
+            </div>
+            <div className="capital-item">
+              <div className="capital-label">Tổng số cổ phiếu</div>
+              <div className="capital-value">{formatNumber(company.capital?.totalShares)}</div>
+            </div>
+            <div className="capital-item">
+              <div className="capital-label">CP lưu hành</div>
+              <div className="capital-value">{formatNumber(company.capital?.outstandingShares)}</div>
+            </div>
+            <div className="capital-item">
+              <div className="capital-label">Mệnh giá</div>
+              <div className="capital-value">{formatNumber(company.capital?.parValue)} VND</div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Management */}
       {company.management && company.management.length > 0 && (

@@ -1,0 +1,381 @@
+.company-info {
+  padding: 2rem 0;
+}
+
+.company-loading,
+.company-error,
+.company-no-data {
+  padding: 3rem;
+  text-align: center;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.company-loading {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.company-error {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.company-no-data {
+  background: var(--bg-color);
+  color: var(--text-light);
+}
+
+/* Company Header */
+.company-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.company-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: white;
+}
+
+.company-title-section {
+  flex: 1;
+}
+
+.company-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.company-name-en {
+  font-size: 1.125rem;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+.company-short-name {
+  font-size: 1rem;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Sections */
+.company-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.company-description {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-color);
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+}
+
+.info-label {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.info-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* Contact Information */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.contact-details {
+  flex: 1;
+}
+
+.contact-details strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--text-color);
+}
+
+.contact-details p,
+.contact-details a {
+  color: var(--text-light);
+  margin: 0;
+}
+
+.contact-details a {
+  text-decoration: none;
+}
+
+.contact-details a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+/* Capital Grid */
+.capital-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.capital-item {
+  padding: 1.5rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.capital-label {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.capital-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Management */
+.management-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.management-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+  border-left: 3px solid var(--primary-color);
+}
+
+.management-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.management-info strong {
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.management-position {
+  color: var(--text-light);
+  font-size: 0.875rem;
+}
+
+.management-shares {
+  font-size: 0.875rem;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+/* Shareholders */
+.shareholders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.shareholder-item {
+  padding: 1.25rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+}
+
+.shareholder-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.shareholder-info strong {
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.shareholder-type {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+.shareholder-ownership {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ownership-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ownership-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transition: width 0.3s ease;
+}
+
+.ownership-text {
+  font-size: 0.875rem;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+/* Financials */
+.financials-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+}
+
+.financials-period {
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 1rem;
+}
+
+.financials-date {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+.financials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.financial-item {
+  padding: 1.5rem;
+  background: var(--bg-color);
+  border-radius: 0.5rem;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.financial-item:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.financial-label {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.financial-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .company-info {
+    padding: 1rem 0;
+  }
+
+  .company-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .company-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .company-name {
+    font-size: 1.5rem;
+  }
+
+  .company-name-en {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.125rem;
+  }
+
+  .info-grid,
+  .capital-grid,
+  .financials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shareholder-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

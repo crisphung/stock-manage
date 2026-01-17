@@ -1,0 +1,8 @@
+# Backend .gitignore
+.env
+*.exe
+*.log
+main
+tmp/
+vendor/
+.air.toml
